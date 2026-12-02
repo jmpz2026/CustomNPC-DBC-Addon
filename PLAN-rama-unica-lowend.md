@@ -143,7 +143,7 @@ Goal:
 - `modVersion` 5.4.0.
 - `./gradlew build`, then 1 jar.
 - In DBR-ASSETS, `mods/`, `lite/mods/` and `experimental/mods/` get the same jar, and each manifest gets its sha1/url.
-- Commits in Spanish, Conventional Commits, with no AI attribution (dbr-git skill).
+- Commits in Spanish, Conventional Commits, with no AI attribution (comun-git skill).
 - **Confirm before pushing or publishing the manifests.**
 
 ## Verification
