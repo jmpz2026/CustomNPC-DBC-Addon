@@ -1,5 +1,6 @@
 package kamkeel.npcdbc.mixins.late.impl.dbc;
 
+import kamkeel.npcdbc.util.DBCUtils;
 import JinRyuu.DragonBC.common.DBCKiTech;
 import JinRyuu.JRMCore.JRMCoreConfig;
 import JinRyuu.JRMCore.JRMCoreH;
@@ -315,7 +316,7 @@ public abstract class MixinDBCKiTech {
                 if (form.requiredForm.containsKey((int) JRMCoreH.Race)) {
                     int id = dbcData.stats.getJRMCPlayerID();
                     JRMCoreH.State = form.requiredForm.get((int) JRMCoreH.Race);
-                    JRMCoreH.data2[id] = JRMCoreH.State + ";" + JRMCoreH.data2[id].split(";")[1];
+                    JRMCoreH.data2[id] = DBCUtils.clampVanillaState(id, JRMCoreH.State) + ";" + JRMCoreH.data2[id].split(";")[1];
                 }
 
                 DBCPacketHandler.Instance.sendToServer(new TransformPacket(-1, false));

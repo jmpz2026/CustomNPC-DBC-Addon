@@ -1,5 +1,6 @@
 package kamkeel.npcdbc.mixins.late.impl.dbc;
 
+import kamkeel.npcdbc.util.DBCUtils;
 import JinRyuu.JBRA.ModelBipedDBC;
 import JinRyuu.JBRA.RenderPlayerJBRA;
 import JinRyuu.JRMCore.JRMCoreConfig;
@@ -208,7 +209,7 @@ public abstract class MixinRenderPlayerJBRA extends RenderPlayer {
         else
             ClientProxy.lastRendererGUIPlayerID = -1;
         if (JRMCoreH.data2 != null)
-            JRMCoreH.data2[pl] = data.State + ";" + data.State2;
+            JRMCoreH.data2[pl] = DBCUtils.clampVanillaState(pl, data.State) + ";" + data.State2;
         return JRMCoreH.data2;
     }
 

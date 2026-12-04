@@ -1,5 +1,6 @@
 package kamkeel.npcdbc.client.gui.component;
 
+import kamkeel.npcdbc.util.DBCUtils;
 import JinRyuu.JRMCore.JRMCoreH;
 import kamkeel.npcdbc.client.ClientProxy;
 import kamkeel.npcdbc.client.render.RenderEventHandler;
@@ -175,7 +176,7 @@ public class GuiRenderPlayer extends GuiScreen {
         RenderEventHandler.renderingPlayerInGUI = false;
 
         if (ClientProxy.lastRendererGUIPlayerID >= 0 && JRMCoreH.data2.length > ClientProxy.lastRendererGUIPlayerID)
-            JRMCoreH.data2[ClientProxy.lastRendererGUIPlayerID] = data.State + ";" + data.State2;
+            JRMCoreH.data2[ClientProxy.lastRendererGUIPlayerID] = DBCUtils.clampVanillaState(ClientProxy.lastRendererGUIPlayerID, data.State) + ";" + data.State2;
     }
 
     private boolean isMouseOverRenderer(int mouseX, int mouseY) {

@@ -49,6 +49,34 @@ import static JinRyuu.JRMCore.JRMCoreH.*;
 
 // Created by Goatee
 public class DBCUtils {
+
+    /**
+     * The vanilla state written into JRMCoreH.data2[pl], clamped to the forms of the race in
+     * data1[pl]. JRMCore indexes per-form tables by state with no bounds check; a state the race
+     * does not have (another player's, when the client's player arrays are briefly out of step)
+     * crashed the client (2026-12-02: a Majin read with a Saiyan's state 10). Out of range goes to
+     * the race's base: 4 for the Arcosian, 0 for the rest. Unknown race or bad data: unchanged.
+     * JRMCoreH.trans also holds DbrRazas' extra races when that mod is present.
+     */
+    public static int clampVanillaState(int pl, int state) {
+        try {
+            String[] d1 = JRMCoreH.data1;
+            String[][] trans = JRMCoreH.trans;
+            if (d1 == null || trans == null || pl < 0 || pl >= d1.length || d1[pl] == null)
+                return state;
+            String row = d1[pl];
+            int end = row.indexOf(';');
+            int race = Integer.parseInt((end < 0 ? row : row.substring(0, end)).trim());
+            if (race < 0 || race >= trans.length || trans[race] == null)
+                return state;
+            if (state >= 0 && state < trans[race].length)
+                return state;
+            return race == 4 ? 4 : 0;
+        } catch (RuntimeException e) {
+            return state;
+        }
+    }
+
     public static String[][] formattedNames = new String[][]{
         {"§fBase", "§eFull Release", "§cBuffed", "§f4God"},
         {"§fBase", "§eSuper Saiyan", "§eSuper Saiyan (Grade 2)", "§eSuper Saiyan (Grade 3)", "§eMastered Super Saiyan", "§eSuper Saiyan 2", "§eSuper Saiyan 3", "§4Oozaru", "§6Golden Oozaru", "§cSuper Saiyan God", "§bSuper Saiyan Blue", "", "", "", "§4Super Saiyan 4", "§bShinka"},

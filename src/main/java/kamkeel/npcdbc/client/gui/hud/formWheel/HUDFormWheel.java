@@ -1,5 +1,6 @@
 package kamkeel.npcdbc.client.gui.hud.formWheel;
 
+import kamkeel.npcdbc.util.DBCUtils;
 import JinRyuu.JRMCore.JRMCoreH;
 import kamkeel.npcdbc.client.ClientProxy;
 import kamkeel.npcdbc.client.KeyHandler;
@@ -678,7 +679,7 @@ public class HUDFormWheel extends GuiNPCInterface implements ISubGuiListener {
         RenderEventHandler.renderingPlayerInGUI = false;
 
         if (ClientProxy.lastRendererGUIPlayerID >= 0 && JRMCoreH.data2.length > ClientProxy.lastRendererGUIPlayerID)
-            JRMCoreH.data2[ClientProxy.lastRendererGUIPlayerID] = data.State + ";" + data.State2;
+            JRMCoreH.data2[ClientProxy.lastRendererGUIPlayerID] = DBCUtils.clampVanillaState(ClientProxy.lastRendererGUIPlayerID, data.State) + ";" + data.State2;
     }
 
     @Override
