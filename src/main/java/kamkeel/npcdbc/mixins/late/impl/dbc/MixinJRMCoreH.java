@@ -380,6 +380,12 @@ public abstract class MixinJRMCoreH {
         DBCUtils.noBonusEffects = true;
         try {
             return JRMCoreH.getPlayerAttribute(player, currAttributes, attribute, st, st2, race, SklX, currRelease, arcRel, legendOn, majinOn, kaiokenOn, mysticOn, uiOn, GoDOn, powerType, Skls, isFused, majinAbs);
+        } catch (RuntimeException e) {
+            // DBC indexes some per-form tables without a bounds check. A Majin with absorption and a
+            // state its race does not have (2026-12-02: st 10, CONFIG_MAJIN_ABSORPTON_ATTRIBUTE_MULTI
+            // has 8 slots) throws AIOOBE in getAttributeMajin and crashed the client from the ki sense
+            // render. The floor is optional: without a vanilla value, the custom form keeps its own.
+            return 0;
         } finally {
             DBCUtils.noBonusEffects = noBonus;
             customNPC_DBC_Addon$vanillaFloor.set(Boolean.FALSE);
