@@ -429,6 +429,6 @@ statsheet.dbr.defense.block=§2Bloquear§8 gasta §4%d%%§8 menos §2estamina§8
 statsheet.dbr.wil.hit=§9WIL§8 suma §4%s§8 a tu §2golpe físico§8.
 statsheet.dbr.wil.drain=§2Kaioken§8 te quita §4%d%%§8 menos §2vida§8.\n§2Transformaciones§8: gastan §4%d%%§8 menos §2ki§8 (máximo §4%d%%§8).
 statsheet.dbr.attr.str=§9STR§8: más daño en cada §2golpe físico§8.
-statsheet.dbr.attr.dex=§9DEX§8 te defiende:\n§8- Recibes hasta §4%d%%§8 menos §2daño§8 por golpe.\n§8- En §2PvP§8, aturdir y agarrar te dura hasta §4%d%%§8 menos.\n§8- §2Bloquear§8 gasta hasta §4%d%%§8 menos §2estamina§8.
+statsheet.dbr.attr.dex=§9DEX§8 te defiende:\n§8- Recibes hasta §4%d%%§8 menos §2daño§8 por golpe (la mitad en §2PvP§8).\n§8- En §2PvP§8, aturdir y agarrar te dura hasta §4%d%%§8 menos.\n§8- §2Bloquear§8 gasta hasta §4%d%%§8 menos §2estamina§8.
 statsheet.dbr.attr.wil=§9WIL§8 sube tu daño:\n§8- Más daño de §2ki§8.\n§8- Cada punto suma al §2golpe físico§8 el §4%d%%§8 de un punto de §9STR§8.\n§8- §2Equilibrio§8: §4+%d%%§8 de daño si tu WIL es entre el §4%d%%§8 y el §4%d%%§8 de tu STR.\n§8- §2Kaioken§8 quita menos §2vida§8 y las §2transformaciones§8 gastan menos §2ki§8: hasta §4%d%%§8 menos, al máximo con WIL igual a STR.
 statsheet.dbr.attr.wil.now=§8Ahora: Equilibrio §4+%d%%§8, drenaje §4-%d%%§8.
