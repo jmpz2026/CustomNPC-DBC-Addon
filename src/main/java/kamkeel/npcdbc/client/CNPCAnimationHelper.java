@@ -59,6 +59,8 @@ public class CNPCAnimationHelper {
      * animated arm renderer while the armour pass runs.
      */
     public static java.util.function.BiConsumer<net.minecraft.entity.player.EntityPlayer, net.minecraft.client.model.ModelRenderer> armorSleeveHook;
+    /** Same as {@link #armorSleeveHook}, for the first-person left arm (DbrEquipoMod, both sleeves). */
+    public static java.util.function.BiConsumer<net.minecraft.entity.player.EntityPlayer, net.minecraft.client.model.ModelRenderer> armorSleeveHookLeft;
     private static boolean renderingArmor;
     private static final HashSet<Object> parentParts = new HashSet<>();
     private static final HashSet<Object> childParts = new HashSet<>();
@@ -120,6 +122,10 @@ public class CNPCAnimationHelper {
         }
 
         ModelBase model = modelRenderer.baseModel;
+        if (sigueCuerpo(model)) {
+            // Armadura que ya copia la pose de la piel (DbrCore SigueCuerpo): posarla otra vez la desfasa.
+            return false;
+        }
         if (model != null && animData != null && animData.animation != null && animData.isActive()) {
             if (!parentParts.contains(modelRenderer) && modelRenderer.childModels != null && !modelRenderer.childModels.isEmpty()) {
                 childParts.addAll(modelRenderer.childModels);
@@ -221,6 +227,27 @@ public class CNPCAnimationHelper {
 
     private static boolean pivotsEqual(ModelRenderer m1, ModelRenderer m2) {
         return m1.rotationPointX == m2.rotationPointX && m1.rotationPointY == m2.rotationPointY && m1.rotationPointZ == m2.rotationPointZ;
+    }
+
+    /** dbr.machitos.core.armadura.SigueCuerpo de DbrCore, por nombre (sin DbrCore: null). */
+    private static Class<?> sigueCuerpoClase;
+    private static boolean sigueCuerpoBuscada;
+
+    /**
+     * El modelo es una armadura que copia la pose de la piel del jugador en cada pasada
+     * (DbrEquipoMod, THRAGG UPDATE/PLAN-armadura-poses.md F1): no se le aplica la animacion.
+     */
+    private static boolean sigueCuerpo(ModelBase model) {
+        if (model == null) return false;
+        if (!sigueCuerpoBuscada) {
+            sigueCuerpoBuscada = true;
+            try {
+                sigueCuerpoClase = Class.forName("dbr.machitos.core.armadura.SigueCuerpo");
+            } catch (Throwable ignored) {
+                sigueCuerpoClase = null;
+            }
+        }
+        return sigueCuerpoClase != null && sigueCuerpoClase.isInstance(model);
     }
 
     private static boolean isPartIgnored(ModelBase model, ModelRenderer modelRenderer) {
@@ -512,6 +539,9 @@ public class CNPCAnimationHelper {
                 GL11.glRotatef(180.0F, 0.0F, 1.0F, 0.0F);
                 GL11.glRotatef(0.0F, 0.0F, 0.0F, 1.0F);
                 model.bipedLeftArm.render(0.0625F);
+                if (renderingArmor && armorSleeveHookLeft != null) {
+                    armorSleeveHookLeft.accept(Minecraft.getMinecraft().thePlayer, model.bipedLeftArm);
+                }
                 GL11.glPopMatrix();
             }
 
