@@ -254,6 +254,8 @@ public class Form implements IForm {
         formData.removeForm(this, removesMastery);
         if (formData.selectedForm == this.id)
             formData.selectedForm = -1;
+        // Sin esto la rueda (tecla Y) seguia mostrando la forma quitada.
+        formData.clearFormFromWheel(this.id);
 
         formData.updateClient();
     }

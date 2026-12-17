@@ -50,7 +50,15 @@ public final class DBCSaveFormWheel extends AbstractPacket {
         int wheelSlot = in.readInt();
 
         PlayerDBCInfo data = PlayerDataUtil.getDBCInfo(player);
+        // Lo manda el cliente: una casilla fuera de rango tiraba una excepcion con traza por cada paquete.
+        if (data == null || wheelSlot < 0 || wheelSlot >= data.formWheel.length)
+            return;
         NBTTagCompound newSlot = ByteBufUtils.readNBT(in).getCompoundTag("FormWheel" + wheelSlot);
+        FormWheelData nuevo = new FormWheelData(wheelSlot);
+        nuevo.readFromNBT(newSlot);
+        // Una forma custom solo si la tiene desbloqueada (o la casilla vacia).
+        if (!nuevo.isDBC && nuevo.formID != -1 && !data.hasFormUnlocked(nuevo.formID))
+            return;
         data.formWheel[wheelSlot].readFromNBT(newSlot);
         data.updateClient();
     }

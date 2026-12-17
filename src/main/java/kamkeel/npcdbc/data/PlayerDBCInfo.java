@@ -97,6 +97,27 @@ public class PlayerDBCInfo {
         return unlockedForms.remove(id);
     }
 
+    /** Vacia las casillas de la rueda que apuntan a la forma custom {@code id}. */
+    public void clearFormFromWheel(int id) {
+        for (FormWheelData wheel : formWheel) {
+            if (!wheel.isDBC && wheel.formID == id)
+                wheel.reset();
+        }
+    }
+
+    /**
+     * Quita de la rueda y de la seleccion las formas custom que ya no estan desbloqueadas. Una foto vieja (perfil de
+     * CustomNPC+, rollback) puede traerlas aunque la forma se quitara despues.
+     */
+    public void sanitizeLockedForms() {
+        for (FormWheelData wheel : formWheel) {
+            if (!wheel.isDBC && wheel.formID != -1 && !unlockedForms.contains(wheel.formID))
+                wheel.reset();
+        }
+        if (selectedForm != -1 && !unlockedForms.contains(selectedForm))
+            selectedForm = -1;
+    }
+
     public void removeFormWheel(int wheelSlot) {
         if (wheelSlot <= 5 && wheelSlot >= 0)
             formWheel[wheelSlot].reset();
@@ -451,6 +472,7 @@ public class PlayerDBCInfo {
 
         for (int i = 0; i < formWheel.length; i++)
             formWheel[i].readFromNBT(dbcCompound.getCompoundTag("FormWheel" + i));
+        sanitizeLockedForms();
 
         currentAura = dbcCompound.getInteger("CurrentAura");
         selectedAura = dbcCompound.getInteger("SelectedAura");
