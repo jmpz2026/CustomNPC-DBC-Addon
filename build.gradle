@@ -8,6 +8,6 @@ group= "kamkeel.npcdbc"
 
 tasks.runServer { setWorkingDir(file("run/server")) }
 
-version = "6.7.0"
+version = "6.9.1"
 group= "kamkeel.npcdbc"
 archivesBaseName = "npcdbc"
