@@ -43,6 +43,24 @@ public class DBCProfileData implements IProfileData {
         player.getEntityData().setTag(DBCPersisted, replace.copy());
     }
 
+    /**
+     * A slot that holds a created character is never overwritten by a live compound without
+     * one. That blank shape (no jrmcAccept, race 0, stats 1) is what wiped a real character
+     * on prod (2026-12-21). A real reset still goes through: the player creates the new
+     * character (jrmcAccept 1) and the next save overwrites the slot.
+     * <p>
+     * No {@code @Override}: lib/CustomNPC-Plus-1.10.2-beta3.jar predates
+     * {@code IProfileData.canOverwrite}. With CustomNPC-Plus 6.11.0 or newer on the server this
+     * method replaces the interface default; with an older one it is never called.
+     */
+    public boolean canOverwrite(NBTTagCompound stored, NBTTagCompound live) {
+        return !tieneCharacter(stored) || tieneCharacter(live);
+    }
+
+    static boolean tieneCharacter(NBTTagCompound c) {
+        return c != null && c.getByte("jrmcAccept") != 0;
+    }
+
     @Override
     public int getSwitchPriority() {
         return 1;
