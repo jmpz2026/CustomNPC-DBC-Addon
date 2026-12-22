@@ -15,6 +15,8 @@ public class FormStackable implements IFormStackable {
     public boolean kaiokenStackable = true, uiStackable = true, godStackable = true, mysticStackable = true;
     public float uiStrength = 1.0f, godStrength = 1.0f, mysticStrength = 1.0f, legendaryStrength = 1.0f, divineStrength = 1.0f, majinStrength = 1.0f;
     public float uiState2Factor = 1.0f;
+    /** Same as uiState2Factor, for God of Destruction levels. 0 = flat godStrength (forms saved before this field). */
+    public float godState2Factor = 0.0f;
 
     public boolean useLegendaryConfig, useDivineConfig, useMajinConfig;
     public int legendaryID = -1, divineID = -1, majinID = -1, fusionID = -1;
@@ -34,6 +36,7 @@ public class FormStackable implements IFormStackable {
         uiStackable = stack.getBoolean("uiStackable");
         uiState2Factor = stack.getFloat("uiState2Factor");
         godStrength = stack.getFloat("godStrength");
+        godState2Factor = !stack.hasKey("godState2Factor") ? 0 : stack.getFloat("godState2Factor");
         godStackable = stack.getBoolean("godStackable");
         mysticStrength = stack.getFloat("mysticStrength");
         mysticStackable = stack.getBoolean("mysticStackable");
@@ -64,6 +67,7 @@ public class FormStackable implements IFormStackable {
         stack.setFloat("uiState2Factor", uiState2Factor);
         stack.setFloat("godStrength", godStrength);
         stack.setBoolean("godStackable", godStackable);
+        stack.setFloat("godState2Factor", godState2Factor);
         stack.setFloat("mysticStrength", mysticStrength);
         stack.setBoolean("mysticStackable", mysticStackable);
 
@@ -319,6 +323,9 @@ public class FormStackable implements IFormStackable {
             case DBCForm.UltraInstinct:
                 uiState2Factor = factor;
                 break;
+            case DBCForm.GodOfDestruction:
+                godState2Factor = factor;
+                break;
         }
     }
 
@@ -327,6 +334,8 @@ public class FormStackable implements IFormStackable {
         switch (dbcForm) {
             case DBCForm.UltraInstinct:
                 return uiState2Factor;
+            case DBCForm.GodOfDestruction:
+                return godState2Factor;
             default:
                 return 1.0f;
         }

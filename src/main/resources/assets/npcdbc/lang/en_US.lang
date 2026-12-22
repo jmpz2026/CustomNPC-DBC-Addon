@@ -182,6 +182,7 @@ display.kaiokenDrain=KK Drain Config
 display.uiStackable=UI Stackable
 display.uiRatio=UI Multiplier
 display.uiLevelRatio=UI Level Ratio
+display.godLevelRatio=GoD Level Ratio
 display.godStackable=GoD Stackable
 display.godRatio=GoD Multiplier
 display.mysticStackable=Mystic Stackable

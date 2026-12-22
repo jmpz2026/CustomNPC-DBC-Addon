@@ -86,7 +86,7 @@ public interface IFormStackable {
     void setState2Factor(int dbcForm, float factor);
 
     /**
-     * @param dbcForm Legal args: 21 UltraInstinct
+     * @param dbcForm Legal args: UltraInstinct (scales with state2), GodOfDestruction (scales with its skill level)
      * @return how higher a stackable form's multi gets as you go up in state2
      * i.e. If UI form multi is 10x and State2Factor is 1x, very first UI form multi will be 10x, second UI form multi is 13.3x, final UI form will be 20x
      * if State2Factor is 2x, first is 10x, second is 16.6, final UI form will be 30 and so on.

@@ -269,6 +269,10 @@ public abstract class MixinJRMCoreH {
             stackableMulti += stackableMulti * form.stackable.getState2Factor(DBCForm.UltraInstinct) * d.State2 / JGConfigUltraInstinct.CONFIG_UI_LEVELS;
         } else if (GoDOn) {
             fmvalue = JRMCoreH.getFormMasteryAttributeMulti(player, "GodOfDestruction", st, st2, race, kaiokenOn, mysticOn, uiOn, GoDOn);
+            // Scales with the God of Destruction skill level, like UI does with State2. DbrRazas
+            // allows levels 1-10; without it DBC caps the skill at 1.
+            int godLevel = Math.max(1, Math.min(customNPC_DBC_Addon$GOD_LEVELS, JRMCoreH.SklLvl(customNPC_DBC_Addon$GOD_SKILL, 1, Skls)));
+            stackableMulti += stackableMulti * form.stackable.getState2Factor(DBCForm.GodOfDestruction) * godLevel / customNPC_DBC_Addon$GOD_LEVELS;
         } else if (mysticOn) {
             fmvalue = JRMCoreH.getFormMasteryAttributeMulti(player, "Mystic", st, st2, race, kaiokenOn, mysticOn, uiOn, GoDOn);
         }
@@ -368,6 +372,12 @@ public abstract class MixinJRMCoreH {
 
         info.setReturnValue(result);
     }
+
+    /** Index of God of Destruction in JRMCoreH.DBCSkillsIDs, and its max level in DbrRazas (GodNiveles.NIVEL_MAX). */
+    @Unique
+    private static final int customNPC_DBC_Addon$GOD_SKILL = 18;
+    @Unique
+    private static final int customNPC_DBC_Addon$GOD_LEVELS = 10;
 
     @Unique
     private static final ThreadLocal<Boolean> customNPC_DBC_Addon$vanillaFloor = ThreadLocal.withInitial(() -> Boolean.FALSE);

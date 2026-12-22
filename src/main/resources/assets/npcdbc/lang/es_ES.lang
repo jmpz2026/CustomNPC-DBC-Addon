@@ -161,6 +161,7 @@ display.kaiokenDrain=Config de Drenaje KK
 display.uiStackable=UI Apilable
 display.uiRatio=Multiplicador de UI
 display.uiLevelRatio=Proporción de Nivel UI
+display.godLevelRatio=Proporción de Nivel UE
 display.godStackable=GoD Apilable
 display.godRatio=Multiplicador GoD
 display.mysticStackable=Mystico Apilable

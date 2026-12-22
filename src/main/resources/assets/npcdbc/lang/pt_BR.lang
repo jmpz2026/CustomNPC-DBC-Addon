@@ -161,6 +161,7 @@ display.kaiokenDrain=KK Drenagem Config
 display.uiStackable=Acumulável com UI
 display.uiRatio=UI Multiplicador
 display.uiLevelRatio=UI Proporcao de Nivel
+display.godLevelRatio=GoD Proporcao de Nivel
 display.godStackable=Deus Stackable
 display.godRatio=Deus Multiplicador
 display.mysticStackable=Mystico Stackable

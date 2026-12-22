@@ -118,6 +118,13 @@ public class SubGuiFormStackable extends SubGuiInterface implements ISubGuiListe
             scrollWindow.getTextField(42).floatsOnly = true;
             scrollWindow.getTextField(42).setMinMaxDefaultFloat(-10000, 10000, 1);
             scrollWindow.getLabel(42).color = 0xffffff;
+
+            scrollWindow.addLabel(new GuiNpcLabel(43, "display.godLevelRatio", guiLeft + 175, y + 5));
+            scrollWindow.addTextField(new GuiNpcTextField(43, this, guiLeft + 265, y, 50, 20, String.valueOf(stackable.godState2Factor)));
+            scrollWindow.getTextField(43).setMaxStringLength(43);
+            scrollWindow.getTextField(43).floatsOnly = true;
+            scrollWindow.getTextField(43).setMinMaxDefaultFloat(-10000, 10000, 0);
+            scrollWindow.getLabel(43).color = 0xffffff;
         }
 
         y += 23;
@@ -300,6 +307,9 @@ public class SubGuiFormStackable extends SubGuiInterface implements ISubGuiListe
 
         if (guiNpcTextField.id == 42) {
             stackable.godStrength = guiNpcTextField.getFloat();
+        }
+        if (guiNpcTextField.id == 43) {
+            stackable.godState2Factor = guiNpcTextField.getFloat();
         }
 
         if (guiNpcTextField.id == 52) {
