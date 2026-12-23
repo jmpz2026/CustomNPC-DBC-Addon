@@ -8,6 +8,7 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import kamkeel.npcdbc.LocalizationHelper;
+import kamkeel.npcdbc.client.BonusTooltip;
 import kamkeel.npcdbc.client.ClientCache;
 import kamkeel.npcdbc.client.gui.dbc.constants.GuiInfo;
 import kamkeel.npcdbc.config.ConfigDBCClient;
@@ -1060,25 +1061,7 @@ public class StatSheetGui extends AbstractJRMCGui implements GuiYesNoCallback {
     }
 
     public String getAttributeBonusDescription(int attributeID) {
-        if (JRMCoreConfig.JRMCABonusOn) {
-            String description = "\nBonus Attributes:";
-            String[] bonuses = getBonusAttributes(attributeID).split("\\|");
-            String[] var5 = bonuses;
-            int var6 = bonuses.length;
-
-            for (int var7 = 0; var7 < var6; ++var7) {
-                String bonus = var5[var7];
-                if (bonus.equals("n")) {
-                    return "";
-                } else {
-                    description = description + "\n " + bonus.replace(";", ": ");
-                }
-            }
-
-            return description;
-        } else {
-            return "";
-        }
+        return BonusTooltip.describir(attributeID);
     }
 
     public String getFormAdvancedStat(int statID) {

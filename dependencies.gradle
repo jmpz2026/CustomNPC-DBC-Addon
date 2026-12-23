@@ -49,4 +49,11 @@ dependencies {
 //    devOnlyNonPublishable(rfg.deobf(project.files("lib/CustomNPC-Plus-1.9.3.jar")))
 
     implementation rfg.deobf(name: "CustomNPC-Plus-1.10.2-beta3")
+
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.10.2")
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
 }

@@ -478,3 +478,19 @@ effect.staminaregeneration=耐力回复
 effect.zenkai=濒死复活强化
 
 stats.ki=气
+
+npcdbc.bonus.titulo=属性加成
+npcdbc.bonus.mano=手持
+npcdbc.bonus.casco=头盔
+npcdbc.bonus.pechera=胸甲
+npcdbc.bonus.pantalon=护腿
+npcdbc.bonus.botas=靴子
+npcdbc.bonus.extra=额外
+npcdbc.bonus.totem=图腾或灵魂
+npcdbc.bonus.equipo=装备技能
+npcdbc.bonus.mascota=宠物
+npcdbc.bonus.sincronizacion=同步
+npcdbc.bonus.rebirth=转生
+npcdbc.bonus.talentos=天赋
+npcdbc.bonus.luna=月亮
+npcdbc.bonus.invalido=加成无效：ID 不能为空，也不能包含 ; 或 |，数值格式应为 *1.5。

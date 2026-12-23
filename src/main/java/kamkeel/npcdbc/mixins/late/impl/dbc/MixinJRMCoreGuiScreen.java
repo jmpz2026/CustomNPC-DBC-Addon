@@ -3,6 +3,7 @@ package kamkeel.npcdbc.mixins.late.impl.dbc;
 import JinRyuu.JRMCore.*;
 import cpw.mods.fml.common.FMLCommonHandler;
 import kamkeel.npcdbc.CustomNpcPlusDBC;
+import kamkeel.npcdbc.client.BonusTooltip;
 import kamkeel.npcdbc.client.ColorMode;
 import kamkeel.npcdbc.client.gui.dbc.StatSheetGui;
 import kamkeel.npcdbc.util.Mente;
@@ -25,6 +26,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.text.DecimalFormat;
 import java.util.List;
@@ -72,6 +74,11 @@ public class MixinJRMCoreGuiScreen extends GuiScreen implements IDBCGuiScreen {
         // DBR: always the npcdbc sheet (the old one still shows the retired Mind attribute)
         if (this.guiID == 10 && DBCData.getClient().Powertype == 1)
             FMLCommonHandler.instance().showGuiScreen(new StatSheetGui());
+    }
+
+    @Inject(method = "getAttributeBonusDescription", at = @At("HEAD"), cancellable = true)
+    private void describeBonuses(int attributeID, CallbackInfoReturnable<String> cir) {
+        cir.setReturnValue(BonusTooltip.describir(attributeID));
     }
 
     @Inject(method = "drawDetails", at = @At("HEAD"), remap = false, cancellable = true)

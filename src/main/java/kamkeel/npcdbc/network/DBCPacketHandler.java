@@ -7,6 +7,7 @@ import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.network.internal.FMLProxyPacket;
 import cpw.mods.fml.relauncher.Side;
 import io.netty.buffer.ByteBuf;
+import kamkeel.npcdbc.network.packets.get.BonusDesglosePacket;
 import kamkeel.npcdbc.network.packets.get.CapsuleInfo;
 import kamkeel.npcdbc.network.packets.get.DBCInfoSyncPacket;
 import kamkeel.npcdbc.network.packets.get.aura.DBCGetAura;
@@ -95,6 +96,7 @@ public class DBCPacketHandler {
         GET_PACKETS.registerPacket(new DBCGetOutline());
         GET_PACKETS.registerPacket(new CapsuleInfo());
         GET_PACKETS.registerPacket(new DBCInfoSyncPacket());
+        GET_PACKETS.registerPacket(new BonusDesglosePacket());
     }
 
     private void registerRequestPackets() {

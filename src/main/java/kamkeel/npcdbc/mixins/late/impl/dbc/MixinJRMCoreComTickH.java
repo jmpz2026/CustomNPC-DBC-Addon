@@ -11,6 +11,8 @@ import kamkeel.npcdbc.data.PlayerDBCInfo;
 import kamkeel.npcdbc.data.dbcdata.DBCData;
 import kamkeel.npcdbc.data.form.Form;
 import kamkeel.npcdbc.util.PlayerDataUtil;
+import kamkeel.npcdbc.util.bonus.BonusRed;
+import kamkeel.npcdbc.util.bonus.BonusServidor;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
@@ -23,6 +25,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.nio.charset.StandardCharsets;
+import java.util.HashSet;
+import java.util.Set;
 
 @Mixin(value = JRMCoreComTickH.class, remap = false)
 public abstract class MixinJRMCoreComTickH {
@@ -40,6 +46,10 @@ public abstract class MixinJRMCoreComTickH {
     private static int[] customNPC_DBC_Addon$emptyPowerPointGrowthArray;
     @Unique
     private static int[] customNPC_DBC_Addon$emptyPowerPointCostArray;
+    @Unique
+    private static final Set<Integer> customNPC_DBC_Addon$warnedSize = new HashSet<>();
+    @Unique
+    private static final Set<Integer> customNPC_DBC_Addon$warnedSeparator = new HashSet<>();
 
     @Inject(method = "serverStart", at = @At("HEAD"))
     public void initializeEmptyArrays(MinecraftServer server, CallbackInfo ci) {
@@ -177,6 +187,35 @@ public abstract class MixinJRMCoreComTickH {
         if (dbcData.ArcReserve > JRMCoreConfig.ArcosianPPMax[racialSkill])
             dbcData.ArcReserve = JRMCoreConfig.ArcosianPPMax[racialSkill];
         dbcData.saveNBTData(false);
+    }
+
+    /** DBC's own text for data 31 breaks on ids with separators: replaced by the reduced one. */
+    @Inject(method = "updatePlayersData", at = @At("RETURN"))
+    private void reduceBonuses(MinecraftServer server, int playerID, EntityPlayerMP player, JGPlayerMP jgPlayer, NBTTagCompound nbt, CallbackInfo ci) {
+        if (JRMCoreConfig.JRMCABonusOn && JRMCoreComTickH.dat31 != null && playerID < JRMCoreComTickH.dat31.length) {
+            JRMCoreComTickH.dat31[playerID] = BonusServidor.datos(player, nbt);
+        }
+    }
+
+    /** One text with the data of every player: too long throws when written, and a ':' shifts the players behind it. */
+    @Redirect(method = "send", at = @At(value = "INVOKE", target = "LJinRyuu/JRMCore/JRMCoreComTickH;jrmcData(ILjava/lang/String;)V"))
+    private void guardSharedData(int id, String text, String[] playerData, String lastSent, int players, int dataID) {
+        for (int i = 0; i < players && i < playerData.length; i++) {
+            if (playerData[i] != null && playerData[i].indexOf(':') >= 0 && customNPC_DBC_Addon$warnedSeparator.add(dataID)) {
+                CommonProxy.LOGGER.warn("DBC data " + dataID + " has a ':' inside one player's value: clients will misread it");
+            }
+        }
+        // Up to 3 bytes per char: only long texts need the exact count
+        if (text.length() > BonusRed.MAX_BYTES / 3) {
+            int bytes = text.getBytes(StandardCharsets.UTF_8).length;
+            if (bytes > BonusRed.MAX_BYTES) {
+                if (customNPC_DBC_Addon$warnedSize.add(dataID)) {
+                    CommonProxy.LOGGER.warn("DBC data " + dataID + " not sent: " + bytes + " bytes, the limit is " + BonusRed.MAX_BYTES);
+                }
+                return;
+            }
+        }
+        JRMCoreH.jrmcData(id, text);
     }
 
     @Shadow

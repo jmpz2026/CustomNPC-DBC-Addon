@@ -231,6 +231,7 @@ public class ClientEventHandler {
     @SubscribeEvent
     public void logoutEvent(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
         ClientCache.clientDataCache.clear();
+        ClientCache.bonusDesglose = null;
     }
 
     @SubscribeEvent

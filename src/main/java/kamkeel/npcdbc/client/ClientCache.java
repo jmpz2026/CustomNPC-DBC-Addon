@@ -2,11 +2,13 @@ package kamkeel.npcdbc.client;
 
 import JinRyuu.JRMCore.server.config.dbc.JGConfigRaces;
 import kamkeel.npcdbc.data.dbcdata.DBCData;
+import kamkeel.npcdbc.util.bonus.BonusRed;
 import net.minecraft.entity.player.EntityPlayer;
 import noppes.npcs.config.ConfigClient;
 import noppes.npcs.util.CacheHashMap;
 
 import java.util.HashMap;
+import java.util.List;
 
 public class ClientCache {
 
@@ -25,6 +27,9 @@ public class ClientCache {
     public static int maxAbsorptionLevel = JGConfigRaces.CONFIG_MAJIN_ABSORPTON_MAX_LEVEL;
 
     public static String discordURL = null;
+
+    /** The local player's bonuses by attribute, only to draw them. Null until the server sends them. */
+    public static volatile List<List<BonusRed.Entrada>> bonusDesglose;
 
     /** How often {@link #getClientData} runs the expiry sweep of {@link CacheHashMap#get}. */
     private static final long SWEEP_INTERVAL_MS = 1000;
