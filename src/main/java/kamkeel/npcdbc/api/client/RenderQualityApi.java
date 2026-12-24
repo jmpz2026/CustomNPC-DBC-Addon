@@ -18,13 +18,21 @@ import kamkeel.npcdbc.client.shader.PostProcessing;
 @SideOnly(Side.CLIENT)
 public final class RenderQualityApi {
 
-    public static final int API_VERSION = 1;
+    public static final int API_VERSION = 2;
 
     private RenderQualityApi() {}
 
     /** Asks for a preset by name; null, "" or "AUTO" hands the choice back to NpcDbc. */
     public static void setExternalPreset(String preset) {
         RenderSettings.setExternal(RenderSettings.Quality.parse(preset));
+    }
+
+    /**
+     * Percentage (0-100) of custom form aura particles, instead of the preset's; -1 hands it back. The density or the
+     * Graphics Quality the player fixed in client.cfg wins. Since API 2.
+     */
+    public static void setExternalParticleDensity(int percent) {
+        RenderSettings.setExternalParticles(percent);
     }
 
     /** The preset in use right now, after the player's choice, the external one and AUTO. */

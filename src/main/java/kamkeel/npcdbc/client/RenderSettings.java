@@ -55,6 +55,8 @@ public final class RenderSettings {
 
     private static volatile Quality external;
     private static Quality effective = Quality.HIGH;
+    /** Aura particle density asked by another mod, 0-100; -1 = nobody asked. */
+    private static volatile int externalParticles = -1;
 
     private RenderSettings() {}
 
@@ -64,6 +66,12 @@ public final class RenderSettings {
 
     public static void setExternal(Quality quality) {
         external = quality;
+        apply();
+    }
+
+    /** Only counts while the player fixed neither the density nor a quality. */
+    public static void setExternalParticles(int percent) {
+        externalParticles = percent < 0 ? -1 : Math.min(100, percent);
         apply();
     }
 
@@ -93,7 +101,8 @@ public final class RenderSettings {
         ConfigDBCClient.ModelDetailMaxDistance = number(ConfigDBCClient.ModelDetailMaxDistanceSetting, q.modelDetail);
         ConfigDBCClient.AuraMaxDistance = number(ConfigDBCClient.AuraMaxDistanceSetting, q.aura);
         ConfigDBCClient.OutlineMaxDistance = number(ConfigDBCClient.OutlineMaxDistanceSetting, q.outline);
-        ConfigDBCClient.AuraParticleDensity = Math.min(100, number(ConfigDBCClient.AuraParticleDensitySetting, q.particles));
+        int particles = chosen == null && externalParticles >= 0 ? externalParticles : q.particles;
+        ConfigDBCClient.AuraParticleDensity = Math.min(100, number(ConfigDBCClient.AuraParticleDensitySetting, particles));
         ConfigDBCClient.BloomLowResolution = ConfigDBCClient.BloomLowResolutionSetting || q.bloomLowRes;
         ConfigDBCClient.BloomMaxLevels = number(ConfigDBCClient.BloomMaxLevelsSetting, q.bloomLevels);
     }
